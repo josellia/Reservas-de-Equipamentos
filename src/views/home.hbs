@@ -1,0 +1,32 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">{{#if isSearch}}Resultado da pesquisa{{else}}Equipamentos disponíveis{{/if}}</h1>
+    {{#if isSearch}}<p class="text-secondary mb-0">Termo pesquisado: <strong>{{searchTerm}}</strong></p>{{else}}<p class="text-secondary mb-0">Consulte os equipamentos do Centro de Atividades.</p>{{/if}}
+  </div>
+  <a class="btn btn-outline-secondary" href="/dashboard">Ver dashboard</a>
+</div>
+
+{{#if hasEquipment}}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {{#each equipment}}
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">{{this.nome}}</h2>
+            <p class="mb-2"><span class="badge text-bg-primary">{{this.categoria}}</span></p>
+            <p class="card-text">Quantidade disponível: <strong>{{this.quantidade_disponivel}}</strong></p>
+            <div class="mt-auto d-flex flex-wrap gap-2">
+              <a class="btn btn-outline-primary btn-sm" href="/equipamentos/{{this._id}}">Detalhes</a>
+              <a class="btn btn-primary btn-sm" href="/equipamentos/{{this._id}}/reservar">Reservar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+  <p class="form-text mt-3">Exibindo até 6 equipamentos, em ordem alfabética.</p>
+{{else}}
+  <div class="alert alert-info">
+    {{#if isSearch}}Nenhum equipamento encontrado para a pesquisa informada.{{else}}Nenhum equipamento cadastrado. Utilize a opção “Povoar bancos” para inserir os dados de exemplo.{{/if}}
+  </div>
+{{/if}}

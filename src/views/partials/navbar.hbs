@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="/">Centro de Atividades</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/">Equipamentos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="/reservas">Reservas</a></li>
+      </ul>
+      <form class="d-flex me-lg-2 mb-2 mb-lg-0" action="/" method="GET" role="search">
+        <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Pesquisar equipamento" value="{{searchTerm}}" aria-label="Pesquisar">
+        <button class="btn btn-outline-light btn-sm" type="submit">Buscar</button>
+      </form>
+      <form action="/povoar" method="POST" onsubmit="return confirm('Confirma o povoamento? Execute apenas com os bancos vazios.');">
+        <button class="btn btn-warning btn-sm" type="submit">Povoar bancos</button>
+      </form>
+    </div>
+  </div>
+</nav>

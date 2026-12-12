@@ -1,0 +1,28 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div><h1 class="h3 mb-1">Dashboard de equipamentos</h1><p class="text-secondary mb-0">Indicadores calculados diretamente no MongoDB.</p></div>
+  <a href="/" class="btn btn-outline-secondary">Voltar à página principal</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+  <div class="col"><div class="card h-100 border-primary"><div class="card-body"><p class="text-secondary mb-1">Total de equipamentos</p><p class="display-6 mb-0">{{dashboard.total}}</p></div></div></div>
+  <div class="col"><div class="card h-100 border-danger"><div class="card-body"><p class="text-secondary mb-1">Indisponíveis (0)</p><p class="display-6 mb-0">{{dashboard.indisponiveis}}</p></div></div></div>
+  <div class="col"><div class="card h-100 border-warning"><div class="card-body"><p class="text-secondary mb-1">Baixa disponibilidade (1–2)</p><p class="display-6 mb-0">{{dashboard.baixaDisponibilidade}}</p></div></div></div>
+  <div class="col"><div class="card h-100 border-success"><div class="card-body"><p class="text-secondary mb-1">Disponibilidade ≥ 3</p><p class="display-6 mb-0">{{dashboard.boaDisponibilidade}}</p></div></div></div>
+</div>
+
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Equipamentos por categoria</h2>
+    <div class="table-responsive">
+      <table class="table table-bordered mb-0">
+        <thead><tr><th>Categoria</th><th>Quantidade de equipamentos</th></tr></thead>
+        <tbody>
+          {{#each dashboard.categorias}}
+            <tr><td>{{this.nome}}</td><td>{{this.quantidade}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+    <p class="form-text mt-2 mb-0">As três faixas de disponibilidade são mutuamente exclusivas e devem somar o total de equipamentos.</p>
+  </div>
+</section>

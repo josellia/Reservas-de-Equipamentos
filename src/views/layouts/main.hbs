@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} | Reservas de Equipamentos</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  {{> navbar}}
+  <main class="container py-4">
+    {{#if flashMessage}}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{flashMessage}}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+      </div>
+    {{/if}}
+    {{{body}}}
+  </main>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

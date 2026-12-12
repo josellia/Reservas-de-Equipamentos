@@ -1,0 +1,69 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Gerenciamento de reservas</h1>
+    <p class="text-secondary mb-0">Reservas ordenadas da mais recente para a mais antiga.</p>
+  </div>
+  <a href="/" class="btn btn-outline-secondary">Voltar à página principal</a>
+</div>
+
+{{#if hasReservations}}
+  <div class="table-responsive mb-4">
+    <table class="table table-striped table-bordered align-middle bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>Criação</th><th>Participante</th><th>Espaço</th><th>Equipamento</th>
+          <th>Uso</th><th>Período</th><th>Qtd.</th><th>Status</th><th>Atualização</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each reservations}}
+          <tr>
+            <td>{{formatDateTime this.created_at}}</td>
+            <td>{{this.participante.nome}}</td>
+            <td>{{this.espaco.nome}}</td>
+            <td>{{#if this.equipamento}}{{this.equipamento.nome}}{{else}}Equipamento não localizado{{/if}}</td>
+            <td>{{formatDate this.data_uso}}</td>
+            <td>{{this.periodo}}</td>
+            <td>{{this.quantidade}}</td>
+            <td>
+              {{#if (eq this.status "PENDENTE")}}<span class="badge text-bg-warning">{{this.status}}</span>
+              {{else if (eq this.status "CONFIRMADA")}}<span class="badge text-bg-success">{{this.status}}</span>
+              {{else}}<span class="badge text-bg-danger">{{this.status}}</span>{{/if}}
+            </td>
+            <td>{{formatDateTime this.updated_at}}</td>
+            <td>
+              <form action="/reservas/{{this.id}}/status" method="POST" class="d-flex flex-column gap-1">
+                <select class="form-select form-select-sm" name="status" aria-label="Novo status">
+                  <option value="PENDENTE" {{#if (eq this.status "PENDENTE")}}selected{{/if}}>Pendente</option>
+                  <option value="CONFIRMADA" {{#if (eq this.status "CONFIRMADA")}}selected{{/if}}>Confirmada</option>
+                  <option value="CANCELADA" {{#if (eq this.status "CANCELADA")}}selected{{/if}}>Cancelada</option>
+                </select>
+                <button class="btn btn-sm btn-outline-primary" type="submit">Atualizar</button>
+              </form>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="alert alert-info">Não existem reservas cadastradas.</div>
+{{/if}}
+
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5">Quantidade de reservas por espaço</h2>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered mb-0">
+        <thead><tr><th>Espaço</th><th>Total de reservas</th></tr></thead>
+        <tbody>
+          {{#each spaces}}
+            <tr><td>{{this.nome}}</td><td>{{this.total_reservas}}</td></tr>
+          {{else}}
+            <tr><td colspan="2">Nenhum espaço cadastrado.</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<div class="mb-3"><a href="/" class="link-secondary text-decoration-none">&larr; Voltar à página principal</a></div>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+      <div>
+        <h1 class="h3">{{equipment.nome}}</h1>
+        <span class="badge text-bg-primary">{{equipment.categoria}}</span>
+      </div>
+      <h2 class="h5">Disponíveis: {{equipment.quantidade_disponivel}}</h2>
+    </div>
+    <hr>
+    <h2 class="h5">Detalhes do equipamento</h2>
+    {{#if hasDetails}}
+      <dl class="row mb-4">
+        {{#each detailEntries}}
+          <dt class="col-sm-4">{{this.[0]}}</dt>
+          <dd class="col-sm-8">{{json this.[1]}}</dd>
+        {{/each}}
+      </dl>
+    {{else}}
+      <p class="text-secondary">Nenhum detalhe adicional cadastrado.</p>
+    {{/if}}
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="/equipamentos/{{equipment._id}}/reservar">Reservar equipamento</a>
+      <a class="btn btn-outline-primary" href="/equipamentos/{{equipment._id}}/editar-quantidade">Alterar quantidade</a>
+      <a class="btn btn-outline-secondary" href="/">Voltar</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="alert alert-success">
+      <h1 class="h4 mb-1">Reserva registrada com sucesso!</h1>
+      <p class="mb-0">A solicitação foi criada com status PENDENTE.</p>
+    </div>
+    <h2 class="h5">Resumo da reserva</h2>
+    <dl class="row">
+      <dt class="col-sm-4">Participante</dt><dd class="col-sm-8">{{participant.nome}}</dd>
+      <dt class="col-sm-4">Equipamento</dt><dd class="col-sm-8">{{equipment.nome}}</dd>
+      <dt class="col-sm-4">Espaço</dt><dd class="col-sm-8">{{space.nome}}</dd>
+      <dt class="col-sm-4">Data de uso</dt><dd class="col-sm-8">{{formatDate reservation.data_uso}}</dd>
+      <dt class="col-sm-4">Período</dt><dd class="col-sm-8">{{reservation.periodo}}</dd>
+      <dt class="col-sm-4">Quantidade</dt><dd class="col-sm-8">{{reservation.quantidade}}</dd>
+      <dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge text-bg-warning">{{reservation.status}}</span></dd>
+    </dl>
+    <a href="/" class="btn btn-primary">Voltar à página principal</a>
+    <a href="/reservas" class="btn btn-outline-secondary">Gerenciar reservas</a>
+  </div>
+</div>
