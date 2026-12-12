@@ -28,7 +28,8 @@ export const env = {
     port: Number(process.env.SQL_PORT ?? 5432),
     database: process.env.SQL_DATABASE,
     username: process.env.SQL_USERNAME,
-    password: process.env.SQL_PASSWORD
+    password: process.env.SQL_PASSWORD,
+    schema: process.env.SQL_SCHEMA ?? "reservas_equipamentos"
   },
   mongoUri: process.env.MONGO_URI,
   seedParticipantEmail: process.env.SEED_PARTICIPANT_EMAIL ?? "joao.silva@exemplo.com"

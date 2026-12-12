@@ -12,6 +12,7 @@ const commonOptions = {
   },
   define: {
     freezeTableName: true,
+    schema: env.sql.schema,
     timestamps: true,
     createdAt: "created_at",
     updatedAt: "updated_at"
