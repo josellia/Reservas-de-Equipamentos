@@ -29,6 +29,8 @@ src/
   scripts/         Sincronização, povoamento e cópia do Bootstrap
 ```
 
+A documentação detalhada está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Pré-requisitos
 
 - Node.js 20 ou superior
