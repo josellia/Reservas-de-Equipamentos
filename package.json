@@ -9,6 +9,7 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "db:sync": "node src/scripts/sync-database.js",
+    "db:reset": "node src/scripts/reset-databases.js",
     "seed": "node src/scripts/seed.js",
     "copy:bootstrap": "node src/scripts/copy-bootstrap.js",
     "postinstall": "node src/scripts/copy-bootstrap.js"
